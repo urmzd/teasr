@@ -91,7 +91,7 @@ runs:
 
     - name: Install Chrome
       if: inputs.install-chrome == 'true'
-      uses: browser-actions/setup-chrome@v1
+      uses: browser-actions/setup-chrome@v2
       with:
         chrome-version: stable
 
