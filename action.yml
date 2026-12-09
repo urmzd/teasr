@@ -90,6 +90,7 @@ runs:
         echo "::endgroup::"
 
     - name: Install Chrome
+      id: setup-chrome
       if: inputs.install-chrome == 'true'
       uses: browser-actions/setup-chrome@4f8e94349a351df0f048634f25fec36c3c91eded # v2.1.1
       with:
@@ -110,9 +111,14 @@ runs:
         INPUT_CONFIG: ${{ inputs.config }}
         INPUT_SCENES: ${{ inputs.scenes }}
         INPUT_ARGS: ${{ inputs.args }}
+        INSTALLED_CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
       run: |
         echo "::group::Run teasr"
         args=(run)
+
+        if [ -z "${CHROME:-}" ] && [ -n "$INSTALLED_CHROME" ]; then
+          export CHROME="$INSTALLED_CHROME"
+        fi
 
         if [ -n "$INPUT_CONFIG" ]; then
           args+=(--config "$INPUT_CONFIG")
